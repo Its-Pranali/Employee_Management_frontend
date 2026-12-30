@@ -26,6 +26,7 @@ export default function Dashboard() {
   const [departments, setDepartments] = useState([]);
   const [roles, setRoles] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [roleCount, setRoleCount] = useState([]);
 
   useEffect(() => {
     let active = true;
@@ -121,12 +122,27 @@ export default function Dashboard() {
     },
     {
       label: "Roles",
-      value: roles.length,
+      // value: roles.length,
+      value: roleCount,
       icon: FaUserShield,
       accent: "bg-violet-50 text-violet-600 ring-violet-100",
       to: "/roles",
     },
   ];
+
+  const fetchRoleCount = async() => {
+    try {
+      const res = await api.get("/role/count");
+      console.log("RoleCount", res.data.totalCount);
+      setRoleCount(res.data.totalCount);
+    } catch (error) {
+      console.error("Error while fetching role count", error);
+    }
+  }
+
+  useEffect(()=>{
+     fetchRoleCount();
+  },[]);
 
   if (profileError && !user) {
     return (
