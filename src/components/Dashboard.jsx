@@ -27,6 +27,8 @@ export default function Dashboard() {
   const [roles, setRoles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [roleCount, setRoleCount] = useState([]);
+  const [departmentCount, setDepartmentCount] = useState([]);
+  const [employeeCount, setEmployeeCount] = useState([]);
 
   useEffect(() => {
     let active = true;
@@ -108,14 +110,14 @@ export default function Dashboard() {
     },
     {
       label: "Active Employees",
-      value: activeEmployees,
+      value: employeeCount,
       icon: FaUserCheck,
       accent: "bg-emerald-50 text-emerald-600 ring-emerald-100",
       to: "/employee",
     },
     {
       label: "Departments",
-      value: departments.length,
+      value: departmentCount,
       icon: FaBuilding,
       accent: "bg-sky-50 text-sky-600 ring-sky-100",
       to: "/departments",
@@ -140,8 +142,30 @@ export default function Dashboard() {
     }
   }
 
+  const fetchDepartmentCount = async () => {
+    try{
+      const res = await api.get('/department/count');
+      setDepartmentCount(res.data.totalCount);
+    }
+    catch(error){
+      console.error("Error while fetching department count",error);
+    }
+  }
+
+  const fetchEmployeeCount = async () => {
+    try{
+      const res = await api.get('/employee/count');
+      setEmployeeCount(res.data.totalCount);
+    }
+    catch(error){
+      console.error("Error while fetching employee count",error);
+    }
+  }
+
   useEffect(()=>{
      fetchRoleCount();
+     fetchDepartmentCount();
+     fetchEmployeeCount();
   },[]);
 
   if (profileError && !user) {
