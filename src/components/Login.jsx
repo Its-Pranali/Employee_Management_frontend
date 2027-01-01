@@ -237,10 +237,7 @@ function Login() {
               </div>
 
               <div>
-                <label
-                  htmlFor="password"
-                  className="mb-1.5 block text-sm font-medium text-slate-700"
-                >
+                <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-slate-700" >
                   Password
                 </label>
                 <div className="relative">
